@@ -405,7 +405,7 @@ h1, h2, h3, h4, h5 {
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-top: 18px;
 }
@@ -432,6 +432,44 @@ h1, h2, h3, h4, h5 {
   font-size: 12.5px;
   color: var(--muted);
 }
+
+.hero h1.hero-label {
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--orange-dk);
+  margin-bottom: 8px;
+}
+
+.hero-base {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.hero-services { margin-bottom: 22px; }
+
+.hero-services h2 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.hero-services ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+.hero-services li {
+  color: var(--muted);
+  font-size: 16.5px;
+  margin-bottom: 6px;
+}
+
+.hero-services li::marker { color: var(--orange-dk); }
+
+.hero-cta { margin-top: 36px; }
 
 /* ——— Sections ——— */
 section { padding: 64px 0; }
@@ -575,16 +613,90 @@ a.case-item > div {
   color: var(--navy);
 }
 
-.about-title {
-  display: inline-block;
-  width: fit-content;
-  max-width: 100%;
-  color: var(--navy);
-}
-
 .section-head p {
   color: var(--muted);
   max-width: 44ch;
+}
+
+.label-lg,
+.section-head h2.label-lg {
+  font-size: clamp(22px, 2.4vw, 32px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--orange-dk);
+}
+
+/* ——— Full-width service sections ——— */
+.service-block {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.service-copy h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  margin-bottom: 16px;
+}
+
+.service-copy h4 {
+  font-size: 18px;
+  margin: 22px 0 10px;
+}
+
+.service-copy p,
+.service-copy li {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.service-copy ol { padding-left: 22px; }
+.service-copy li { margin-bottom: 8px; }
+
+.service-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.service-photos-spares { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.service-photos img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.service-photos-spares img { aspect-ratio: 1; }
+
+.before-after { margin-top: 40px; }
+
+.before-after h4 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.before-after figure {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.before-after img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.before-after .grid-2 { max-width: 1000px; }
+
+.before-after figcaption {
+  padding: 12px 16px;
+  color: var(--muted);
+  font-size: 14.5px;
 }
 
 /* ——— Clients ——— */
@@ -600,7 +712,7 @@ a.case-item > div {
   margin-bottom: 24px;
 }
 
-.client-head .eyebrow { margin-bottom: 6px; }
+.client-head .label-lg { margin-bottom: 6px; }
 
 .client-sub {
   margin: 0 auto;
@@ -634,6 +746,21 @@ a.case-item > div {
   height: auto;
   object-fit: contain;
 }
+
+.tech-partner {
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px auto 0;
+  padding: 16px 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 18px;
+  text-align: center;
+}
+
+.tech-partner b { color: var(--navy); }
 
 /* ——— Cards / grids ——— */
 .grid-3 {
@@ -800,10 +927,6 @@ a.case-item > div {
 .photo-cap p {
   color: var(--muted);
   font-size: 13.5px;
-}
-
-.workshop-section .section-head h2 {
-  font-size: clamp(36px, 4.4vw, 52px);
 }
 
 .workshop-section .photo-cap h4 {
@@ -1192,6 +1315,13 @@ footer {
 
   .hero-photo { order: -1; }
 
+  .hero-cta { margin-top: 24px; }
+
+  .service-block {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
   .hero-photo img {
     max-height: 280px;
     aspect-ratio: 16 / 10;
@@ -1335,6 +1465,8 @@ footer {
   .case-list {
     grid-template-columns: 1fr;
   }
+
+  .service-photos-spares { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .card { padding: 20px 16px; }
   .card.has-media { padding-top: 0; }
